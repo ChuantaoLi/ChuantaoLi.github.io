@@ -485,17 +485,17 @@
 <p><strong>加载<code>iris</code>数据集并输出描述性统计结果：</strong></p>
 <figure class="highlight r"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">data<span class="punctuation">(</span><span class="string">&quot;iris&quot;</span><span class="punctuation">)</span></span><br><span class="line">summary<span class="punctuation">(</span>iris<span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
 <p>输出以下信息：</p>
-<p><img src="https://lctmemos.oss-cn-beijing.aliyuncs.com/img/9b00fa7b7fbb5c60865a06346c88e8b2.png" alt="" /></p>
+<p><a class="life-photo-original" href="https://lctmemos.oss-cn-beijing.aliyuncs.com/img/9b00fa7b7fbb5c60865a06346c88e8b2.png" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="查看原图，可缩放"><img src="/images/life/72b9d0d6cdea503b-original.png" alt="" srcset="/images/life/72b9d0d6cdea503b-original.png 640w" sizes="(max-width: 767px) calc(100vw - 72px), (max-width: 991px) calc(100vw - 120px), 1000px" width="640" height="111" data-original-src="https://lctmemos.oss-cn-beijing.aliyuncs.com/img/9b00fa7b7fbb5c60865a06346c88e8b2.png" loading="lazy" decoding="async" class="life-photo"><span class="life-photo-hint" aria-hidden="true">查看原图 · 可缩放</span></a></p>
 <figure class="highlight r"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">iris.disc <span class="operator">&lt;-</span> discretizeDF.supervised<span class="punctuation">(</span>Species <span class="operator">~</span> .<span class="punctuation">,</span> iris<span class="punctuation">)</span></span><br><span class="line">summary<span class="punctuation">(</span>iris.disc<span class="punctuation">)</span></span><br><span class="line"><span class="built_in">attributes</span><span class="punctuation">(</span>iris.disc<span class="operator">$</span>Sepal.Length<span class="punctuation">)</span> <span class="comment"># 检查特定特征的属性</span></span><br></pre></td></tr></table></figure>
 <p>输出以下信息：</p>
-<p><img src="https://lctmemos.oss-cn-beijing.aliyuncs.com/img/e8dfe03f6294dc6404352b10e41876d2.png" alt="" /></p>
+<p><a class="life-photo-original" href="https://lctmemos.oss-cn-beijing.aliyuncs.com/img/e8dfe03f6294dc6404352b10e41876d2.png" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="查看原图，可缩放"><img src="/images/life/0581ce72b8685457-original.png" alt="" srcset="/images/life/0581ce72b8685457-original.png 686w" sizes="(max-width: 767px) calc(100vw - 72px), (max-width: 991px) calc(100vw - 120px), 1000px" width="686" height="66" data-original-src="https://lctmemos.oss-cn-beijing.aliyuncs.com/img/e8dfe03f6294dc6404352b10e41876d2.png" loading="lazy" decoding="async" class="life-photo"><span class="life-photo-hint" aria-hidden="true">查看原图 · 可缩放</span></a></p>
 <p>以<code>Sepal.Length</code>:为例，被划分为三个区间 <code>[-Inf,5.55)</code>, <code>[5.55,6.15)</code>, <code>[6.15, Inf]</code>，每个区间的样本数量分别是59, 36, 和 55。</p>
 <p>也可以对指定的特征进行离散化：</p>
 <figure class="highlight r"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">iris.disc2 <span class="operator">&lt;-</span> discretizeDF.supervised<span class="punctuation">(</span>Species <span class="operator">~</span> Sepal.Length <span class="operator">+</span> Sepal.Width<span class="punctuation">,</span> iris<span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
 <p><strong>使用前面离散规则对样本进行离散化：</strong></p>
 <figure class="highlight r"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">discretizeDF<span class="punctuation">(</span>head<span class="punctuation">(</span>iris<span class="punctuation">)</span><span class="punctuation">,</span> methods <span class="operator">=</span> iris.disc<span class="punctuation">)</span></span><br></pre></td></tr></table></figure>
 <p>这个命令使用之前通过<code>discretizeDF.supervised()</code>函数生成的离散化方法（<code>iris.disc</code>）对<code>iris</code>数据集的前六个样本进行离散化，输出以下信息：</p>
-<p><img src="https://lctmemos.oss-cn-beijing.aliyuncs.com/img/54b174b4b7e264588e475530f511b5f1.png" alt="" /></p>
+<p><a class="life-photo-original" href="https://lctmemos.oss-cn-beijing.aliyuncs.com/img/54b174b4b7e264588e475530f511b5f1.png" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="查看原图，可缩放"><img src="/images/life/3974cc0a267a8e77-original.png" alt="" srcset="/images/life/3974cc0a267a8e77-original.png 490w" sizes="(max-width: 767px) calc(100vw - 72px), (max-width: 991px) calc(100vw - 120px), 1000px" width="490" height="113" data-original-src="https://lctmemos.oss-cn-beijing.aliyuncs.com/img/54b174b4b7e264588e475530f511b5f1.png" loading="lazy" decoding="async" class="life-photo"><span class="life-photo-hint" aria-hidden="true">查看原图 · 可缩放</span></a></p>
 <h3 id="挖掘iris数据集的关联规则"><a class="markdownIt-Anchor" href="#挖掘iris数据集的关联规则"></a> 挖掘iris数据集的关联规则</h3>
 <p><strong>导入库：</strong><code>library(arulesCBA)</code></p>
 <p><strong>创建分类器：</strong><code>classifier &lt;- CBA(Species ~ ., data = iris, supp = 0.05, conf = 0.9)</code></p>
@@ -517,7 +517,7 @@
 <p>这是对所使用的算法的描述，指出这个分类器使用的是CBA算法，这是由Liu等人于1998年提出的基于关联规则的分类算法。</p>
 <p><strong>查看生成的关联规则：</strong><code>inspect(classifier$rules)</code></p>
 <p>运行后会输出以下信息：</p>
-<p><img src="https://lctmemos.oss-cn-beijing.aliyuncs.com/img/ecf5c0d82062ce2599eecdc56c608392.png" alt="" /></p>
+<p><a class="life-photo-original" href="https://lctmemos.oss-cn-beijing.aliyuncs.com/img/ecf5c0d82062ce2599eecdc56c608392.png" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="查看原图，可缩放"><img src="/images/life/508c2ab0013481cd-original.png" alt="" srcset="/images/life/508c2ab0013481cd-960.webp 960w, /images/life/508c2ab0013481cd-original.png 1315w" sizes="(max-width: 767px) calc(100vw - 72px), (max-width: 991px) calc(100vw - 120px), 1000px" width="1315" height="147" data-original-src="https://lctmemos.oss-cn-beijing.aliyuncs.com/img/ecf5c0d82062ce2599eecdc56c608392.png" loading="lazy" decoding="async" class="life-photo"><span class="life-photo-hint" aria-hidden="true">查看原图 · 可缩放</span></a></p>
 <p><strong>lhs (左侧项)</strong></p>
 <p>这些是规则的前件（条件），即规则适用的前提条件。例如，规则1中，<code>{Petal.Length=[-Inf,2.45)}</code>表示当花瓣长度在该范围内时，规则适用。</p>
 <p><strong>rhs (右侧项)</strong></p>
@@ -543,7 +543,7 @@
 <p><strong>使用训练好的分类器对前六个样本进行预测：</strong><code>predict(classifier, head(iris))</code></p>
 <p><strong>输出混淆矩阵：</strong><code>table(pred = predict(classifier, iris), true = iris$Species)</code></p>
 <p>输出的混淆矩阵如下：</p>
-<p><img src="https://lctmemos.oss-cn-beijing.aliyuncs.com/img/14102b2458b2b7e64614aa6512f50aa5.png" alt="" /></p>
+<p><a class="life-photo-original" href="https://lctmemos.oss-cn-beijing.aliyuncs.com/img/14102b2458b2b7e64614aa6512f50aa5.png" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="查看原图，可缩放"><img src="/images/life/5fdf8c24da276880-original.png" alt="" srcset="/images/life/5fdf8c24da276880-original.png 507w" sizes="(max-width: 767px) calc(100vw - 72px), (max-width: 991px) calc(100vw - 120px), 1000px" width="507" height="98" data-original-src="https://lctmemos.oss-cn-beijing.aliyuncs.com/img/14102b2458b2b7e64614aa6512f50aa5.png" loading="lazy" decoding="async" class="life-photo"><span class="life-photo-hint" aria-hidden="true">查看原图 · 可缩放</span></a></p>
 <p><strong>Rows (pred)</strong></p>
 <p>代表分类器的预测类别。</p>
 <p><strong>Columns (true)</strong></p>
@@ -553,10 +553,10 @@
 <p><strong>转换成事务格式：</strong></p>
 <figure class="highlight r"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">iris_trans <span class="operator">&lt;-</span> prepareTransactions<span class="punctuation">(</span>Species <span class="operator">~</span> .<span class="punctuation">,</span> iris<span class="punctuation">,</span> disc.method <span class="operator">=</span> <span class="string">&quot;mdlp&quot;</span><span class="punctuation">)</span></span><br><span class="line">iris_trans</span><br></pre></td></tr></table></figure>
 <p>输出以下信息：</p>
-<p><img src="https://lctmemos.oss-cn-beijing.aliyuncs.com/img/a1684d500e47d96ccd09d246acf89cac.png" alt="" /></p>
+<p><a class="life-photo-original" href="https://lctmemos.oss-cn-beijing.aliyuncs.com/img/a1684d500e47d96ccd09d246acf89cac.png" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="查看原图，可缩放"><img src="/images/life/617e03280bd97fb8-original.png" alt="" srcset="/images/life/617e03280bd97fb8-original.png 285w" sizes="(max-width: 767px) calc(100vw - 72px), (max-width: 991px) calc(100vw - 120px), 1000px" width="285" height="51" data-original-src="https://lctmemos.oss-cn-beijing.aliyuncs.com/img/a1684d500e47d96ccd09d246acf89cac.png" loading="lazy" decoding="async" class="life-photo"><span class="life-photo-hint" aria-hidden="true">查看原图 · 可缩放</span></a></p>
 <p>使用<code>mdlp</code>（Minimum Description Length Principle）方法对连续变量进行离散化，输出显示数据集有150个事务（行）和15个项目（列）。每个事务对应一个数据点，每个项目对应一个离散化后的特征值。</p>
 <p><strong><code>verbose = TRUE</code>：启用详细输出，显示训练过程中的详细信息：</strong><code>classifier &lt;- CBA(Species ~ ., data = iris_trans, supp = 0.05, conf = 0.9, verbose = TRUE)</code></p>
-<p><img src="https://lctmemos.oss-cn-beijing.aliyuncs.com/img/76ae13ee27d6365e14337d722669ee75.png" alt="" /></p>
+<p><a class="life-photo-original" href="https://lctmemos.oss-cn-beijing.aliyuncs.com/img/76ae13ee27d6365e14337d722669ee75.png" target="_blank" rel="noopener" aria-haspopup="dialog" aria-label="查看原图，可缩放"><img src="/images/life/aae4a3768baaa6b9-original.png" alt="" srcset="/images/life/aae4a3768baaa6b9-original.png 757w" sizes="(max-width: 767px) calc(100vw - 72px), (max-width: 991px) calc(100vw - 120px), 1000px" width="757" height="374" data-original-src="https://lctmemos.oss-cn-beijing.aliyuncs.com/img/76ae13ee27d6365e14337d722669ee75.png" loading="lazy" decoding="async" class="life-photo"><span class="life-photo-hint" aria-hidden="true">查看原图 · 可缩放</span></a></p>
 <ol>
 <li><strong>Apriori</strong>：使用Apriori算法来挖掘关联规则。</li>
 <li><strong>Parameter specification</strong>：列出了参数设置，包括最小置信度、最小支持度等。</li>
