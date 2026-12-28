@@ -156,7 +156,9 @@
           fragment.append(item);
         }
         list.append(fragment);
-        status.textContent = matches.length ? `找到 ${matches.length} 篇文章（共 ${posts.length} 篇）。` : `没有找到“${query}”。试试更短的关键词，或按系列目录阅读。`;
+        status.textContent = matches.length
+          ? `找到 ${matches.length} 篇文章（共 ${posts.length} 篇）。`
+          : `没有找到“${query}”。试试更短的关键词。`;
         // Search results are created after PJAX has parsed the page's links.
         if (window.pjax && typeof window.pjax.refresh === 'function') window.pjax.refresh(list);
       } catch (_) {
