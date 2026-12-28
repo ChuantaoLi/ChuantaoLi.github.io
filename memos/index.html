@@ -29,8 +29,8 @@
 <meta property="og:site_name" content="梨串桃的生活日记">
 <meta property="og:description" content="#bber {     margin-top: 18px;   }    .bb-toolbar {     display: flex;     align-items: center;     justify-content: space-between;     gap: 12px;     margin-bottom: 14px;     padding: 10px 14px;">
 <meta property="og:locale" content="zh_CN">
-<meta property="article:published_time" content="2026-03-09T10:13:48.700Z">
-<meta property="article:modified_time" content="2026-03-09T10:13:48.700Z">
+<meta property="article:published_time" content="2026-12-28T11:22:29.054Z">
+<meta property="article:modified_time" content="2026-12-28T11:22:29.054Z">
 <meta property="article:author" content="ChuantaoLi">
 <meta name="twitter:card" content="summary">
 
@@ -319,104 +319,113 @@
 <div id="bber">
   <div class="bb-loading"><i class="fas fa-circle-notch fa-spin"></i>Loading memos...</div>
 </div>
-<script src="https://fastly.jsdelivr.net/npm/marked/marked.min.js"></script>
-<script src="https://fastly.jsdelivr.net/gh/Tokinx/ViewImage/view-image.min.js"></script>
-<script type="text/javascript">
+<script data-pjax src="https://fastly.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script data-pjax type="text/javascript">
   var bbMemos = {
     memos: 'https://memos-api.lct-memos.workers.dev/',
     limit: 10,
     creatorId: 1,
     domId: '#bber'
   };
-<p>function normalizeMemos(raw) {<br />
-if (Array.isArray(raw)) return raw;<br />
-if (Array.isArray(raw.data)) return raw.data;<br />
-if (Array.isArray(raw.memos)) return raw.memos;<br />
-if (raw.data &amp;&amp; Array.isArray(raw.data.memos)) return raw.data.memos;<br />
-return [];<br />
-}</p>
-<p>function normalizeContent(memo) {<br />
-return memo.content || memo.displayContent || memo.memo || ‘’;<br />
-}</p>
-<p>function normalizeTimestamp(memo) {<br />
-if (typeof memo.createdTs === ‘number’) return memo.createdTs * 1000;<br />
-if (typeof memo.createTime === ‘string’) return new Date(memo.createTime).getTime();<br />
-if (typeof memo.createdAt === ‘string’) return new Date(memo.createdAt).getTime();<br />
-return Date.now();<br />
-}</p>
-<p>function buildApiCandidates() {<br />
-var base = bbMemos.memos.endsWith(‘/’) ? bbMemos.memos : bbMemos.memos + ‘/’;<br />
-var limit = encodeURIComponent(bbMemos.limit);<br />
-var creator = encodeURIComponent(bbMemos.creatorId);<br />
-return [<br />
-base + ‘api/v1/memos?creatorId=’ + creator + ‘&amp;limit=’ + limit + ‘&amp;rowStatus=NORMAL’,<br />
-base + ‘api/v1/memo?creatorId=’ + creator + ‘&amp;limit=’ + limit + ‘&amp;rowStatus=NORMAL’,<br />
-base + ‘api/v1/memos?pageSize=’ + limit + ‘&amp;filter=visibility%20%3D%3D%20%22PUBLIC%22’,<br />
-base + ‘api/v1/memos?pageSize=’ + limit<br />
-];<br />
-}</p>
-<p>async function fetchWithTimeout(url, timeoutMs) {<br />
-var controller = new AbortController();<br />
-var timer = setTimeout(function () { controller.abort(); }, timeoutMs);<br />
-try {<br />
-return await fetch(url, {<br />
-headers: { ‘Accept’: ‘application/json’ },<br />
-signal: controller.signal<br />
-});<br />
-} finally {<br />
-clearTimeout(timer);<br />
-}<br />
-}</p>
-<p>function renderToolbar(count) {<br />
-return ‘<div class="bb-toolbar"><div class="bb-count"><i class="far fa-comment-dots"></i><span>’ + count + ’ memos</span></div><button class="bb-refresh" type="button"><i class="fas fa-sync-alt"></i> Refresh</button></div>';<br />
-}</p>
-<p>function renderCards(memos) {<br />
-return memos.map(function (memo) {<br />
-var content = marked.parse(normalizeContent(memo));<br />
-var date = new Date(normalizeTimestamp(memo)).toLocaleString();<br />
-return ‘<article class="bb-list-item"><div class="bb-content">’ + content + ‘</div><time class="bb-datetime"><i class="far fa-clock"></i><span>’ + date + ‘</span></time></article>’;<br />
-}).join(‘’);<br />
-}</p>
-<p>async function fetchMemos() {<br />
-var candidates = buildApiCandidates();<br />
-var lastError = null;<br />
-for (var i = 0; i &lt; candidates.length; i++) {<br />
-try {<br />
-var res = await fetchWithTimeout(candidates[i], 9000);<br />
-if (!res.ok) throw new Error('HTTP ’ + res.status);<br />
-var json = await res.json();<br />
-var memos = normalizeMemos(json);<br />
-if (memos.length) return memos;<br />
-} catch (e) {<br />
-lastError = e;<br />
-}<br />
-}<br />
-if (lastError) throw lastError;<br />
-return [];<br />
-}</p>
-<p>async function loadMemos() {<br />
-var bber = document.querySelector(bbMemos.domId);<br />
-bber.innerHTML = ‘<div class="bb-loading"><i class="fas fa-circle-notch fa-spin"></i>Loading memos…</div>’;<br />
-try {<br />
-var memos = await fetchMemos();<br />
-if (!memos.length) {<br />
-bber.innerHTML = ‘<div class="bb-empty"><i class="far fa-folder-open"></i> No memos yet.</div>’;<br />
-return;<br />
-}<br />
-bber.innerHTML = renderToolbar(memos.length) + renderCards(memos);<br />
-var refreshButton = bber.querySelector(‘.bb-refresh’);<br />
-if (refreshButton) refreshButton.addEventListener(‘click’, loadMemos);<br />
-if (window.ViewImage) ViewImage.init(‘.bb-content img’);<br />
-} catch (err) {<br />
-bber.innerHTML = ‘<div class="bb-error"><i class="fas fa-exclamation-triangle"></i> Failed to load memos.</div>’;<br />
-}<br />
-}</p>
-<p>if (document.readyState === ‘loading’) {<br />
-window.addEventListener(‘DOMContentLoaded’, loadMemos);<br />
-} else {<br />
-loadMemos();<br />
-}<br />
-</script></p>
+
+  function normalizeMemos(raw) {
+    if (Array.isArray(raw)) return raw;
+    if (Array.isArray(raw.data)) return raw.data;
+    if (Array.isArray(raw.memos)) return raw.memos;
+    if (raw.data && Array.isArray(raw.data.memos)) return raw.data.memos;
+    return [];
+  }
+
+  function normalizeContent(memo) {
+    return memo.content || memo.displayContent || memo.memo || '';
+  }
+
+  function normalizeTimestamp(memo) {
+    if (typeof memo.createdTs === 'number') return memo.createdTs * 1000;
+    if (typeof memo.createTime === 'string') return new Date(memo.createTime).getTime();
+    if (typeof memo.createdAt === 'string') return new Date(memo.createdAt).getTime();
+    return Date.now();
+  }
+
+  function buildApiCandidates() {
+    var base = bbMemos.memos.endsWith('/') ? bbMemos.memos : bbMemos.memos + '/';
+    var limit = encodeURIComponent(bbMemos.limit);
+    var creator = encodeURIComponent(bbMemos.creatorId);
+    return [
+      base + 'api/v1/memos?creatorId=' + creator + '&limit=' + limit + '&rowStatus=NORMAL',
+      base + 'api/v1/memo?creatorId=' + creator + '&limit=' + limit + '&rowStatus=NORMAL',
+      base + 'api/v1/memos?pageSize=' + limit + '&filter=visibility%20%3D%3D%20%22PUBLIC%22',
+      base + 'api/v1/memos?pageSize=' + limit
+    ];
+  }
+
+  async function fetchWithTimeout(url, timeoutMs) {
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, timeoutMs);
+    try {
+      return await fetch(url, {
+        headers: { 'Accept': 'application/json' },
+        signal: controller.signal
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function renderToolbar(count) {
+    return '<div class="bb-toolbar"><div class="bb-count"><i class="far fa-comment-dots"></i><span>' + count + ' memos</span></div><button class="bb-refresh" type="button"><i class="fas fa-sync-alt"></i> Refresh</button></div>';
+  }
+
+  function renderCards(memos) {
+    return memos.map(function (memo) {
+      var content = marked.parse(normalizeContent(memo));
+      var date = new Date(normalizeTimestamp(memo)).toLocaleString();
+      return '<article class="bb-list-item"><div class="bb-content">' + content + '</div><time class="bb-datetime"><i class="far fa-clock"></i><span>' + date + '</span></time></article>';
+    }).join('');
+  }
+
+  async function fetchMemos() {
+    var candidates = buildApiCandidates();
+    var lastError = null;
+    for (var i = 0; i < candidates.length; i++) {
+      try {
+        var res = await fetchWithTimeout(candidates[i], 9000);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        var json = await res.json();
+        var memos = normalizeMemos(json);
+        if (memos.length) return memos;
+      } catch (e) {
+        lastError = e;
+      }
+    }
+    if (lastError) throw lastError;
+    return [];
+  }
+
+  async function loadMemos() {
+    var bber = document.querySelector(bbMemos.domId);
+    bber.innerHTML = '<div class="bb-loading"><i class="fas fa-circle-notch fa-spin"></i>Loading memos...</div>';
+    try {
+      var memos = await fetchMemos();
+      if (!memos.length) {
+        bber.innerHTML = '<div class="bb-empty"><i class="far fa-folder-open"></i> No memos yet.</div>';
+        return;
+      }
+      bber.innerHTML = renderToolbar(memos.length) + renderCards(memos);
+      var refreshButton = bber.querySelector('.bb-refresh');
+      if (refreshButton) refreshButton.addEventListener('click', loadMemos);
+    } catch (err) {
+      bber.innerHTML = '<div class="bb-error"><i class="fas fa-exclamation-triangle"></i> Failed to load memos.</div>';
+    }
+  }
+
+  // PJAX切换页面时等待Markdown解析器就绪，图片由全站查看器直接接管。
+  if (!window.marked) {
+    document.querySelector('script[data-pjax][src*="/marked/"]').addEventListener('load', loadMemos, { once: true });
+  } else {
+    loadMemos();
+  }
+</script>
 
       </div>
       

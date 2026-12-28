@@ -1195,7 +1195,7 @@ pre .javascript .function {
 }
 .links-of-author a::before,
 .links-of-author span.exturl::before {
-  background: #553687;
+  background: #57c1fc;
   border-radius: 50%;
   content: ' ';
   display: inline-block;
@@ -3317,6 +3317,15 @@ body {
 .category-list-link {
   color: #e5e7eb !important;
 }
+.life-photo-original,
+img:not(.site-author-image):not(.douban-recent-cover):not(.image-viewer-stage img):not(pre img):not(code img) {
+  cursor: zoom-in;
+}
+.life-photo-original:focus-visible,
+img[aria-haspopup="dialog"]:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+}
 .post-body img {
   display: block !important;
   margin: 0 auto 18px auto !important;
@@ -3327,7 +3336,6 @@ body {
   margin: 0 auto 20px;
   border-bottom: none !important;
   text-align: center;
-  cursor: zoom-in;
 }
 .post-body img.life-photo {
   max-width: 100%;
